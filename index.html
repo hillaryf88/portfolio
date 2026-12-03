@@ -168,7 +168,7 @@
 
   /* CARDS */
   .grid { display: grid; gap: 18px; }
-  .grid.featured { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .grid.featured { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
   .grid.all { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
   .card {
     --c: var(--cyan);
@@ -195,6 +195,19 @@
   .card:hover .arr { transform: translateX(4px); }
   .card.compact .mets { display: none; }
   .card.compact { padding: 18px; }
+
+
+  .fbtn { --c: var(--cyan); display: flex; align-items: center; justify-content: space-between; gap: 14px; text-decoration: none; background: var(--card-grad); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 12px; padding: 13px 16px; transition: transform .16s, border-color .16s, box-shadow .16s; }
+  .fbtn:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 60%, transparent); box-shadow: 0 14px 30px -22px color-mix(in srgb, var(--c) 70%, transparent); }
+  .fbtn .l { min-width: 0; }
+  .fbtn .k { font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+  .fbtn .t { font-size: .9rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+  .fbtn .r { text-align: right; flex-shrink: 0; max-width: 40%; }
+  .fbtn .r b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: var(--text); line-height: 1.15; }
+  .fbtn .r span { font-size: .64rem; color: var(--faint); line-height: 1.25; display: block; }
+  .fbtn .go { color: var(--c); font-size: 1rem; flex-shrink: 0; }
+  .fbtn:hover .go { transform: translateX(3px); }
+  .go { transition: transform .16s; }
 
   /* FILTERS */
   .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
@@ -362,7 +375,7 @@
       <div>
         <div class="kicker">Data · Analytics · Optimisation</div>
         <h1>Hillary<br /><span class="grad">Fransiskus</span></h1>
-        <div class="role"><b>Engineering Systems and Design</b> · Business Analytics and Operations Research · SUTD</div>
+        <div class="role"><b>Engineering Systems and Design</b> · Business Analytics and Operations Research · Minor in Computer Science · SUTD</div>
         <p class="bio">
           I turn messy data into models and tools people can trust. My projects span <strong>GenAI retrieval systems</strong>, <strong>predictive modelling with rigorous validation</strong>, <strong>optimisation</strong> and <strong>business analytics</strong>, from an award-winning RAG prototype with Infineon to a gate-assignment model for Changi Airport.
         </p>
@@ -468,7 +481,7 @@
   <section id="featured">
     <div class="wrap">
       <div class="sec-head"><span class="sec-tag">Featured</span><h2>Selected work</h2><div class="sec-line"></div></div>
-      <p class="sec-sub">Six projects that best show how I work with data. Open any card for the problem, method and results.</p>
+      <p class="sec-sub">Six projects that best show how I work with data. The full list with filters is further down.</p>
       <div class="grid featured" id="featuredGrid"></div>
     </div>
   </section>
@@ -542,7 +555,7 @@
    types: "image" | "video" (mp4/webm file) | "embed" (YouTube or Loom embed URL) */
 window.PROJECTS = [
 {
-  id:"consumer-choice", featured:true, sort:202608,
+  id:"consumer-choice", featured:true, short:"Consumer Choice Modelling", sort:202608,
   title:"Consumer Choice Modelling", org:"The Analytics Edge (40.016) · SUTD", date:"May – Aug 2026", place:"Singapore", team:"Team of 4",
   cats:["ai","data"],
   summary:"Predicting which of four options a survey respondent picks, with a logit model, an XGBoost correction and leakage-safe validation.",
@@ -568,7 +581,7 @@ window.PROJECTS = [
   media:[], slot:"A chart of public versus private score, or the price-driver plot, would sit well here."
 },
 {
-  id:"changi-gates", featured:true, sort:202608,
+  id:"changi-gates", featured:true, short:"Changi Gate Assignment", sort:202608,
   title:"Metaheuristic Optimisation of Changi Airport Terminal 3 Gate Assignment", org:"Heuristics and Systems Theory (40.018) · SUTD", date:"May – Aug 2026", place:"Singapore", team:"Team of 3",
   cats:["opt","data"],
   summary:"Assigning 118 real flights to 31 gates with four metaheuristics, benchmarked against an exact Gurobi solution.",
@@ -592,7 +605,7 @@ window.PROJECTS = [
   media:[], slot:"The actual-versus-optimised gate chart and the algorithm convergence plot are ideal pictures for this page."
 },
 {
-  id:"infineon-rag", featured:true, sort:202605,
+  id:"infineon-rag", featured:true, short:"Infineon Multi-Modal RAG", sort:202605,
   title:"Multi-Modal RAG System for Infineon Technologies", org:"Data and Business Analytics (40.011) · SUTD × Infineon", date:"Jan – May 2026", place:"Singapore", team:"Team of 5",
   cats:["ai","data"], award:"Credit Bureau Singapore Data and Business Analytics Project Award 2026 (S$2,500)",
   summary:"A retrieval-augmented generation pilot that makes charts and diagrams in slide decks searchable, with a four-tier LLM-judge evaluation.",
@@ -617,7 +630,7 @@ window.PROJECTS = [
   media:[], slot:"A screen recording of the Streamlit app (ask a question, see the source cards) is the best demo for this project. An architecture diagram would also help."
 },
 {
-  id:"carbon-dispatch", featured:true, sort:202605,
+  id:"carbon-dispatch", featured:true, short:"Power Dispatch Under Carbon Limits", sort:202605,
   title:"Cost-Optimal Power Dispatch Under Carbon Constraints", org:"Optimisation · SUTD", date:"Jan – May 2026", place:"Singapore", team:"Team of 5",
   cats:["opt"],
   summary:"A year-long, half-hourly dispatch model in Julia where an adaptive carbon price keeps emissions within a budget.",
@@ -641,7 +654,7 @@ window.PROJECTS = [
   media:[], slot:"The six-panel analysis figure (penalty trajectory, dispatch mix, cumulative emissions against the glide path) is a natural hero image."
 },
 {
-  id:"air-quality", featured:true, sort:202508,
+  id:"air-quality", featured:true, short:"Air Quality Regression", sort:202508,
   title:"Air Quality Regression for the Jing-Jin-Ji Region", org:"Data Driven World and Modelling Uncertainty · SUTD", date:"May – Aug 2025", place:"Singapore", team:"Team of 5",
   cats:["data"],
   summary:"Regression analysis of a 31-year PM2.5 dataset to show which pollution sources move total pollution the most.",
@@ -664,7 +677,7 @@ window.PROJECTS = [
   media:[], slot:"The actual-versus-predicted plot and the correlation matrix would make a clear picture for this page."
 },
 {
-  id:"patch-mi-up", featured:true, sort:202509,
+  id:"patch-mi-up", featured:true, short:"Patch Mì Up Venture and Pitch", sort:202509,
   title:"Patch Mì Up: Upcycled Fashion Venture and Investor Pitch", org:"I&E × VinUni GEO Experiential Learning 2025 · SUTD and VinUni", date:"Sep 2025", place:"Hanoi, Vietnam", team:"Team of 4",
   cats:["biz"], award:"Champion, SUTD Innovation and Entrepreneurship Programme 2025 Business Investor Competition",
   summary:"A two-week business plan, competitor gap analysis and five-year forecast for an upcycled-fashion venture, pitched to investors.",
@@ -1056,7 +1069,15 @@ window.PROJECTS = [
 
   function renderFeatured() {
     var g = byId("featuredGrid");
-    P.filter(function (p) { return p.featured; }).forEach(function (p) { g.appendChild(card(p, false)); });
+    P.filter(function (p) { return p.featured; }).forEach(function (p) {
+      var a = el("a", "fbtn"); a.href = "#/p/" + p.id; a.style.setProperty("--c", CATCOL[p.cats[0]]);
+      a.addEventListener("click", function (e) { e.preventDefault(); go(p.id); });
+      var l = el("div", "l"); l.appendChild(el("div", "k", CATSHORT[p.cats[0]])); l.appendChild(el("div", "t", p.short || p.title)); a.appendChild(l);
+      var m = p.metrics && p.metrics[0];
+      if (m) { var r = el("div", "r"); r.appendChild(el("b", "", m[0])); r.appendChild(el("span", "", m[1])); a.appendChild(r); }
+      a.appendChild(el("span", "go", "→"));
+      g.appendChild(a);
+    });
   }
   function matches(p) {
     if (state.cat !== "all" && p.cats.indexOf(state.cat) < 0) return false;
