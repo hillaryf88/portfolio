@@ -1,836 +1,1253 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hillary Fransiskus — Data Analytics Portfolio</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<title>Hillary Fransiskus | Data Analytics and Operations Research Portfolio</title>
+<meta name="description" content="Portfolio of Hillary Fransiskus, SUTD Engineering Systems and Design student specialising in Business Analytics and Operations Research. GenAI (RAG) systems, predictive modelling, optimisation and business analytics projects." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Hillary Fransiskus | Data Analytics and Operations Research" />
+<meta property="og:description" content="GenAI retrieval systems, predictive modelling, optimisation and business analytics projects from SUTD and industry collaborations." />
+<meta property="og:url" content="https://hillaryf88.github.io/portfolio/" />
+<meta name="theme-color" content="#0a0f1f" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0f1f'/><path d='M18 70 L38 46 L54 58 L82 24' fill='none' stroke='%2322d3ee' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script>
+  (function () { try { var t = localStorage.getItem("hf-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
 <style>
-  :root {
-    --blue: #006eff;
-    --blue-dark: #0055cc;
-    --blue-deeper: #003d99;
-    --blue-light: #e6f0ff;
-    --blue-mid: #b3d1ff;
-    --bg: #f0f4ff;
-    --surface: #f7f9ff;
-    --card: #ffffff;
-    --text: #0a0f1e;
-    --muted: #4a5568;
-    --border: rgba(0,110,255,0.12);
-    --border-strong: rgba(0,110,255,0.25);
-    --tag-bg: #e6f0ff;
-    --tag-text: #003d99;
-    --award-bg: #fff7e6;
-    --award-text: #b45309;
-    --grid-color: rgba(0,110,255,0.06);
+  :root, [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0f1f;
+    --bg-2: #0d1428;
+    --card: #111a33;
+    --card-hi: #16213f;
+    --card-grad: linear-gradient(180deg, rgba(22,33,63,.78), rgba(17,26,51,.92));
+    --line: rgba(148,163,255,.14);
+    --line-hi: rgba(34,211,238,.45);
+    --text: #e8ecff;
+    --text-2: #cdd5f2;
+    --muted: #9aa6cc;
+    --faint: #6c789f;
+    --cyan: #22d3ee;
+    --blue: #6ea8ff;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --green: #34d399;
+    --tag-bg: rgba(110,168,255,.1);
+    --tag-line: rgba(110,168,255,.2);
+    --tag-text: #b9d0ff;
+    --nav-bg: rgba(10,15,31,.82);
+    --sheet-bar: rgba(13,20,40,.92);
+    --overlay: rgba(4,7,16,.78);
+    --dots: rgba(148,163,255,.12);
+    --glow-1: rgba(34,211,238,.10);
+    --glow-2: rgba(167,139,250,.09);
+    --soft: rgba(17,26,51,.6);
+    --track: rgba(148,163,255,.12);
+    --btn-text: #04101f;
+    --shadow: 0 30px 60px -30px rgba(0,0,0,.6);
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f5f7fc;
+    --bg-2: #ffffff;
+    --card: #ffffff;
+    --card-hi: #f8faff;
+    --card-grad: linear-gradient(180deg, #ffffff, #fbfcff);
+    --line: rgba(15,23,42,.10);
+    --line-hi: rgba(8,145,178,.55);
+    --text: #0b1226;
+    --text-2: #2b3550;
+    --muted: #4a5470;
+    --faint: #7a839c;
+    --cyan: #0891b2;
+    --blue: #2563eb;
+    --violet: #7c3aed;
+    --amber: #b45309;
+    --green: #047857;
+    --tag-bg: rgba(37,99,235,.07);
+    --tag-line: rgba(37,99,235,.16);
+    --tag-text: #1e40af;
+    --nav-bg: rgba(245,247,252,.86);
+    --sheet-bar: rgba(255,255,255,.92);
+    --overlay: rgba(15,23,42,.45);
+    --dots: rgba(15,23,42,.07);
+    --glow-1: rgba(8,145,178,.08);
+    --glow-2: rgba(124,58,237,.06);
+    --soft: #ffffff;
+    --track: rgba(15,23,42,.08);
+    --btn-text: #ffffff;
+    --shadow: 0 24px 50px -30px rgba(15,23,42,.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body {
-    font-family: 'Space Grotesk', sans-serif;
-    background: var(--bg);
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background-color: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
     background-image:
-      linear-gradient(var(--grid-color) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-    background-size: 40px 40px;
+      radial-gradient(900px 500px at 85% -5%, var(--glow-1), transparent 60%),
+      radial-gradient(700px 500px at -5% 20%, var(--glow-2), transparent 60%),
+      radial-gradient(var(--dots) 1px, transparent 1px);
+    background-size: auto, auto, 28px 28px;
+    background-attachment: fixed;
+    transition: background-color .25s, color .25s;
   }
+  body.locked { overflow: hidden; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+  .skip { position: absolute; left: -9999px; top: 8px; background: var(--card); padding: 8px 14px; border-radius: 8px; z-index: 200; }
+  .skip:focus { left: 12px; }
 
   /* NAV */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(240,244,255,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-strong);
-    padding: 0 2rem;
-    display: flex; justify-content: space-between; align-items: center;
-    height: 58px;
-  }
-  .nav-name {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--blue);
-    letter-spacing: -0.01em;
-  }
-  .nav-dot { color: var(--muted); font-weight: 400; }
-  .nav-links { display: flex; gap: 2rem; align-items: center; }
-  .nav-links a {
-    text-decoration: none;
-    color: var(--muted);
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--blue); }
-
+  nav.top-nav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .top-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .95rem; text-decoration: none; white-space: nowrap; }
+  .brand span { color: var(--cyan); }
+  .nav-right { display: flex; align-items: center; gap: 22px; }
+  .links { display: flex; gap: 22px; }
+  .links a { font-size: .78rem; color: var(--muted); text-decoration: none; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; white-space: nowrap; transition: color .15s; position: relative; padding: 4px 0; }
+  .links a:hover, .links a.active { color: var(--text); }
+  .links a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--cyan); }
+  .icon-btn { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; transition: .15s; flex-shrink: 0; }
+  .icon-btn:hover { border-color: var(--line-hi); color: var(--cyan); }
+  .icon-btn svg { width: 17px; height: 17px; }
+  [data-theme="dark"] .i-moon, [data-theme="light"] .i-sun { display: none; }
 
   /* HERO */
-  .hero {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 5rem 2rem 3rem;
-  }
-  .hero-top {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 3rem;
-    align-items: start;
-    margin-bottom: 3rem;
-  }
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--blue);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1.25rem;
-    background: var(--blue-light);
-    padding: 5px 12px;
-    border-radius: 4px;
-    border: 1px solid var(--border-strong);
-  }
-  .eyebrow-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--blue);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-  .hero-name {
-    font-size: clamp(2.8rem, 6vw, 4.2rem);
-    font-weight: 700;
-    line-height: 1.0;
-    letter-spacing: -0.04em;
-    color: var(--text);
-    margin-bottom: 0.3rem;
-  }
-  .hero-name span { color: var(--blue); }
-  .hero-role {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.02em;
-  }
-  .hero-role span {
-    color: var(--blue);
-    border-bottom: 1px solid var(--blue-mid);
-  }
-  .hero-bio {
-    font-size: 1rem;
-    color: var(--muted);
-    max-width: 500px;
-    font-weight: 400;
-    line-height: 1.75;
-    margin-bottom: 2rem;
-  }
-  .hero-stats {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 2rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--card);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
-    max-width: 480px;
-  }
-  .stat { text-align: center; }
-  .stat-num {
-    font-family: 'Space Mono', monospace;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--blue);
-    display: block;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-label {
-    font-size: 0.72rem;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-  .stat-divider {
-    width: 1px;
-    background: var(--border-strong);
-    align-self: stretch;
-  }
-  .hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .hero-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 10px 20px;
-    border-radius: 6px;
-    transition: all 0.18s;
-    letter-spacing: 0.01em;
-  }
-  .hero-link.primary {
-    background: var(--blue);
-    color: #fff;
-    border: 1px solid var(--blue);
-  }
-  .hero-link.primary:hover { background: var(--blue-dark); }
-  .hero-link.secondary {
-    background: var(--card);
-    color: var(--blue);
-    border: 1px solid var(--border-strong);
-  }
-  .hero-link.secondary:hover { background: var(--blue-light); }
+  .hero { padding: 72px 0 36px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .kicker::before { content: ''; width: 28px; height: 2px; background: var(--cyan); border-radius: 2px; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.1rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+  h1 .grad { background: linear-gradient(90deg, var(--cyan), var(--blue) 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .role { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: .88rem; margin: 16px 0 20px; }
+  .role b { color: var(--text); font-weight: 500; }
+  .bio { color: var(--muted); max-width: 560px; font-size: 1.02rem; }
+  .bio strong { color: var(--text); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: .88rem; padding: 11px 20px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--text); transition: .16s; }
+  .btn:hover { border-color: var(--line-hi); transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: var(--btn-text); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn svg { width: 15px; height: 15px; }
 
-  /* ABOUT ME CARD */
-  .about-card {
-    background: var(--card);
-    border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    overflow: hidden;
-    width: 300px;
-    flex-shrink: 0;
-  }
-  .about-header {
-    background: var(--blue);
-    padding: 12px 16px;
-  }
-  .about-title {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .about-body { padding: 0.25rem 0; }
-  .about-row {
-    display: flex;
-    flex-direction: column;
-    padding: 0.6rem 1rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .about-row:last-child { border-bottom: none; }
-  .about-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.62rem;
-    color: var(--blue);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 2px;
-  }
-  .about-value {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--text);
-  }
+  .panel { background: linear-gradient(180deg, var(--card-hi), var(--card)); border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 22px; box-shadow: var(--shadow); }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .panel-head .lights { display: flex; gap: 5px; }
+  .panel-head .lights i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-hi); opacity: .55; display: block; }
+  .res { margin-bottom: 16px; display: block; text-decoration: none; border-radius: 8px; }
+  .res:last-of-type { margin-bottom: 0; }
+  .res:hover .res-title { color: var(--cyan); }
+  .res-title { font-size: .82rem; font-weight: 600; margin-bottom: 8px; transition: color .15s; }
+  .res-title small { display: block; font-weight: 400; color: var(--faint); font-size: .72rem; font-family: 'JetBrains Mono', monospace; }
+  .bar { display: grid; grid-template-columns: 112px 1fr 42px; gap: 8px; align-items: center; font-size: .72rem; color: var(--muted); margin-bottom: 5px; }
+  .bar .track { height: 7px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--blue)); width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+  .bar .val { font-family: 'JetBrains Mono', monospace; color: var(--text); text-align: right; }
 
-  /* SECTION */
-  section {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 3.5rem 2rem;
-  }
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-  .section-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--blue);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    background: var(--blue-light);
-    padding: 4px 10px;
-    border-radius: 4px;
-  }
-  .section-title {
-    font-size: 1.6rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-  .section-line {
-    flex: 1;
-    height: 1px;
-    background: var(--border-strong);
-  }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 52px; }
+  .stat { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: var(--soft); }
+  .stat b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; color: var(--cyan); line-height: 1.1; }
+  .stat span { font-size: .76rem; color: var(--muted); }
 
-  /* PROJECT GRID */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-    gap: 1.25rem;
-  }
+  /* SECTIONS */
+  section { padding: 60px 0 8px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .sec-tag { font-family: 'JetBrains Mono', monospace; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); padding: 4px 10px; border-radius: 5px; border: 1px solid var(--line-hi); }
+  h2 { font-size: 1.7rem; letter-spacing: -.025em; }
+  .sec-line { flex: 1; height: 1px; background: var(--line); }
+  .sec-sub { color: var(--muted); max-width: 640px; margin-bottom: 26px; font-size: .95rem; }
 
-  /* PROJECT CARD */
-  .project-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    transition: transform 0.18s, border-color 0.18s;
-    position: relative;
+  /* CARDS */
+  .grid { display: grid; gap: 18px; }
+  .grid.featured { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .grid.all { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .card {
+    --c: var(--cyan);
+    display: flex; flex-direction: column; gap: 12px; text-decoration: none; position: relative; overflow: hidden;
+    background: var(--card-grad); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+    transition: transform .18s, border-color .18s, box-shadow .18s;
   }
-  .project-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-strong);
-  }
-  .project-card.ml { border-left: 3px solid var(--blue); border-radius: 0 12px 12px 12px; }
-  .project-card.award { }
+  .card::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--c); opacity: .75; }
+  .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--c) 55%, transparent); }
+  .card .top { white-space: nowrap; display: flex; justify-content: space-between; gap: 10px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .06em; color: var(--faint); text-transform: uppercase; }
+  .cat { color: var(--c); display: inline-flex; align-items: center; gap: 7px; }
+  .cat::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--c); transform: rotate(45deg); }
+  .card h3 { font-size: 1.08rem; line-height: 1.28; letter-spacing: -.015em; }
+  .card .org { font-size: .76rem; color: var(--muted); margin-top: -6px; }
+  .card p.sum { font-size: .88rem; color: var(--muted); flex: 1; }
+  .award { display: inline-flex; gap: 6px; align-items: flex-start; font-size: .72rem; font-weight: 600; color: var(--amber); background: color-mix(in srgb, var(--amber) 10%, transparent); border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent); padding: 5px 10px; border-radius: 7px; width: fit-content; line-height: 1.35; }
+  .mets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .met b { display: block; font-family: 'JetBrains Mono', monospace; font-size: .98rem; color: var(--text); line-height: 1.2; overflow-wrap: anywhere; }
+  .met span { font-size: .66rem; color: var(--faint); line-height: 1.3; display: block; margin-top: 2px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: .66rem; padding: 3px 8px; border-radius: 5px; background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--tag-line); }
+  .more { font-size: .78rem; font-weight: 600; color: var(--c); display: inline-flex; gap: 6px; align-items: center; }
+  .arr { transition: transform .18s; display: inline-block; }
+  .card:hover .arr { transform: translateX(4px); }
+  .card.compact .mets { display: none; }
+  .card.compact { padding: 18px; }
 
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .card-type {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--blue);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    background: var(--blue-light);
-    padding: 3px 8px;
-    border-radius: 3px;
-  }
-  .card-type.award-type {
-    background: var(--award-bg);
-    color: var(--award-text);
-  }
-  .card-date {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--muted);
-  }
-  .project-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-  }
-  .project-org {
-    font-size: 0.78rem;
-    color: var(--blue);
-    font-weight: 500;
-    margin-top: 2px;
-  }
-  .award-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: var(--award-bg);
-    color: var(--award-text);
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 5px;
-    border: 1px solid rgba(245,158,11,0.25);
-    margin-top: 4px;
-    width: fit-content;
-  }
-  .project-highlights {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    flex: 1;
-  }
-  .project-highlights li {
-    font-size: 0.85rem;
-    color: var(--muted);
-    padding-left: 1.1em;
-    position: relative;
-    line-height: 1.55;
-  }
-  .project-highlights li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--blue);
-    font-size: 0.7rem;
-    top: 2px;
-  }
-  .card-tags {
-    display: flex; flex-wrap: wrap; gap: 5px;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border);
-  }
-  .card-tag {
-    background: var(--blue-light);
-    color: var(--tag-text);
-    font-size: 0.68rem;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 4px;
-    font-family: 'Space Mono', monospace;
-    letter-spacing: 0.02em;
-  }
+  /* FILTERS */
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { --c: var(--cyan); font-family: inherit; font-size: .8rem; font-weight: 500; padding: 7px 12px 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: .15s; display: inline-flex; align-items: center; gap: 8px; }
+  .chip:hover { color: var(--text); border-color: var(--line-hi); }
+  .chip .n { font-family: 'JetBrains Mono', monospace; font-size: .68rem; padding: 1px 7px; border-radius: 99px; background: var(--track); color: var(--faint); }
+  .chip[aria-pressed="true"] { color: var(--c); border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); }
+  .chip[aria-pressed="true"] .n { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
+  .search-wrap { position: relative; }
+  .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--faint); pointer-events: none; }
+  .search { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 9px 14px 9px 34px; border-radius: 9px; font: inherit; font-size: .85rem; min-width: 250px; }
+  .search:focus { border-color: var(--line-hi); outline: none; }
+  .search::placeholder { color: var(--faint); }
+  .count { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--faint); margin-bottom: 14px; }
+  .empty { color: var(--muted); padding: 30px 0; display: none; }
 
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .box { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--soft); }
+  .box h4 { font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 14px; font-weight: 500; }
+  .tl { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .tl li { position: relative; padding-left: 22px; }
+  .tl li::before { content: ''; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--cyan); background: var(--bg); }
+  .tl li:not(:last-child)::after { content: ''; position: absolute; left: 4px; top: 20px; bottom: -14px; width: 1px; background: var(--line); }
+  .tl .when { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--faint); letter-spacing: .04em; }
+  .tl .what { font-weight: 600; font-size: .95rem; line-height: 1.35; }
+  .tl .where { font-size: .84rem; color: var(--muted); }
+  .tl .note { font-size: .84rem; color: var(--text-2); margin-top: 4px; }
+  .stack { display: flex; flex-direction: column; gap: 18px; }
 
-  .skills-section { background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .skills-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 3rem 2rem;
-  }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-  .skill-card {
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 1rem 1.1rem;
-    background: var(--bg);
-  }
-  .skill-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.62rem;
-    color: var(--blue);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 0.7rem;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .skill-label::before {
-    content: '';
-    width: 4px; height: 4px;
-    border-radius: 50%;
-    background: var(--blue);
-    flex-shrink: 0;
-  }
-  .skill-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-  .skill-pill {
-    font-size: 0.75rem;
-    font-weight: 500;
-    padding: 3px 9px;
-    border-radius: 4px;
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-  }
+  /* SKILLS */
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: .78rem; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
 
   /* CONTACT */
-  .contact-section {
-    background: #0a0f1e;
-    padding: 4rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .contact-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,110,255,0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,110,255,0.07) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  .contact-inner { position: relative; z-index: 1; }
-  .contact-mono {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--blue);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-  .contact-section h2 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: -0.04em;
-    margin-bottom: 0.5rem;
-  }
-  .contact-section h2 span { color: var(--blue); }
-  .contact-sub {
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.45);
-    margin-bottom: 2rem;
-  }
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-  .contact-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    padding: 11px 22px;
-    border-radius: 6px;
-    transition: all 0.18s;
-    font-family: 'Space Grotesk', sans-serif;
-  }
-  .contact-link.main {
-    background: var(--blue);
-    color: #fff;
-    border: 1px solid var(--blue);
-  }
-  .contact-link.main:hover { background: var(--blue-dark); }
-  .contact-link.alt {
-    background: transparent;
-    color: rgba(255,255,255,0.7);
-    border: 1px solid rgba(255,255,255,0.15);
-  }
-  .contact-link.alt:hover {
-    background: rgba(0,110,255,0.15);
-    border-color: rgba(0,110,255,0.4);
-    color: #fff;
-  }
+  .contact { margin-top: 64px; padding: 64px 0; text-align: center; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, var(--glow-1)); }
+  .contact h2 { font-size: 2.1rem; margin-bottom: 8px; }
+  .contact p { color: var(--muted); margin-bottom: 26px; }
+  .contact .cta { justify-content: center; margin-top: 0; }
+  footer { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: var(--faint); padding: 22px; border-top: 1px solid var(--line); letter-spacing: .05em; }
+  .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s; box-shadow: var(--shadow); }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
 
-  footer {
-    background: #070b14;
-    text-align: center;
-    padding: 1.25rem;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    color: rgba(255,255,255,0.2);
-    letter-spacing: 0.05em;
-  }
+  /* DETAIL OVERLAY */
+  .overlay { position: fixed; inset: 0; z-index: 100; background: var(--overlay); backdrop-filter: blur(6px); overflow-y: auto; display: none; }
+  .overlay.open { display: block; animation: fade .18s ease-out; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .sheet { --c: var(--cyan); max-width: 1060px; margin: 0 auto; min-height: 100%; background: var(--bg-2); border-left: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0 40px 48px; animation: rise .25s ease-out; }
+  @keyframes rise { from { transform: translateY(16px); opacity: .6; } to { transform: none; opacity: 1; } }
+  .sheet-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; background: var(--sheet-bar); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  .sheet-bar .crumb { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--faint); letter-spacing: .06em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; text-align: center; opacity: 0; transition: opacity .2s; }
+  .sheet-bar .crumb.show { opacity: 1; }
+  .sheet-bar button { font-family: inherit; font-size: .82rem; font-weight: 600; color: var(--text); background: var(--card); border: 1px solid var(--line); padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: .15s; white-space: nowrap; }
+  .sheet-bar button:hover { border-color: var(--line-hi); color: var(--cyan); }
+  .d-head { border-left: 3px solid var(--c); padding-left: 18px; margin-bottom: 8px; }
+  .d-cat { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-bottom: 8px; }
+  .sheet h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.15; letter-spacing: -.03em; margin-bottom: 8px; }
+  .d-org { color: var(--muted); font-size: .92rem; }
+  .d-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 40px; margin-top: 22px; align-items: start; }
+  .d-sum { color: var(--text-2); font-size: 1.08rem; margin-bottom: 6px; }
+  .d-mets { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  .d-met { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--card); }
+  .d-met b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; color: var(--c); line-height: 1.15; overflow-wrap: anywhere; }
+  .d-met span { font-size: .76rem; color: var(--muted); }
+  .block { margin-top: 34px; }
+  .block h3 { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); font-weight: 500; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .block h3::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .block p { color: var(--text-2); }
+  .block li b { color: var(--text); font-weight: 600; }
+  .block ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .block li { position: relative; padding-left: 22px; color: var(--text-2); font-size: .96rem; }
+  .block ul li::before { content: ''; position: absolute; left: 3px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--c); transform: rotate(45deg); opacity: .85; }
+  .block ol { list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 14px; }
+  .block ol li { counter-increment: s; padding-left: 40px; }
+  .block ol li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 25px; height: 25px; border-radius: 7px; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+  .callout { border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 10px; padding: 14px 18px; background: color-mix(in srgb, var(--amber) 6%, transparent); color: var(--text-2); }
+  .aside { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 14px; }
+  .facts { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; }
+  .facts .fh { font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .fact { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .fact:last-child { border-bottom: 0; }
+  .fact small { display: block; font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin-bottom: 2px; }
+  .fact span { font-size: .84rem; color: var(--text); line-height: 1.4; display: block; }
+  .fact .tags { margin-top: 4px; }
+  .toc { display: flex; flex-direction: column; gap: 2px; }
+  .toc a { font-size: .82rem; color: var(--muted); text-decoration: none; padding: 5px 12px; border-left: 2px solid var(--line); transition: .15s; }
+  .toc a:hover { color: var(--text); border-left-color: var(--c); }
+  .gallery { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .gallery figure { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+  .gallery img, .gallery video, .gallery iframe { width: 100%; display: block; background: #000; aspect-ratio: 16/10; object-fit: cover; border: 0; }
+  .gallery figcaption { font-size: .78rem; color: var(--muted); padding: 10px 14px; }
+  .slot { border: 1.5px dashed var(--line-hi); border-radius: 12px; padding: 26px; text-align: center; color: var(--muted); font-size: .88rem; }
+  .slot b { color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .pager button { max-width: 48%; text-align: left; display: flex; flex-direction: column; gap: 3px; font-family: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; color: var(--text); cursor: pointer; transition: .15s; }
+  .pager button:hover { border-color: var(--line-hi); }
+  .pager button small { font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .pager button span { font-size: .86rem; font-weight: 600; line-height: 1.3; }
+  .pager .next { text-align: right; margin-left: auto; }
 
-  @media (max-width: 680px) {
-    .hero-top { grid-template-columns: 1fr; }
-    .about-card { display: none; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1rem; }
-    nav { padding: 0 1rem; }
-    .nav-badge { display: none; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+    .d-layout { grid-template-columns: 1fr; gap: 0; }
+    .aside { position: static; margin-top: 34px; }
+    .toc { display: none; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; }
+    .facts .fh { grid-column: 1 / -1; }
+    .fact.wide { grid-column: 1 / -1; }
+    .links { gap: 16px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    .hero { padding-top: 44px; }
+    .links a:nth-child(1), .links a:nth-child(2), .links a:nth-child(4) { display: none; }
+    .nav-right { gap: 12px; }
+    .links { gap: 14px; }
+    .links a { font-size: .68rem; letter-spacing: .03em; }
+    .brand { font-size: .82rem; }
+    .sheet { padding: 0 18px 40px; border: 0; }
+    .bar { grid-template-columns: 96px 1fr 40px; }
+    .search-wrap, .search { width: 100%; }
+    .pager button { max-width: 49%; }
+    .sheet-bar .crumb { display: none; }
+    .facts { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  @media print {
+    nav.top-nav, .to-top, .contact .cta, .tools, .sheet-bar, .pager { display: none !important; }
+    body { background: #fff; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#featured">Skip to projects</a>
 
-<nav>
-  <a href="#" class="nav-name" style="text-decoration:none;">hillary<span class="nav-dot">.</span>fransiskus</a>
-  <div class="nav-links">
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-
+<nav class="top-nav" aria-label="Main">
+  <div class="wrap">
+    <a href="#top" class="brand">hillary<span>.</span>fransiskus</a>
+    <div class="nav-right">
+      <div class="links">
+        <a href="#about" data-sec="about">About</a>
+        <a href="#featured" data-sec="featured">Featured</a>
+        <a href="#projects" data-sec="projects">Projects</a>
+        <a href="#skills" data-sec="skills">Skills</a>
+        <a href="#contact" data-sec="contact">Contact</a>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Switch light or dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-top">
-    <div>
-      <div class="hero-eyebrow">
-        <span class="eyebrow-dot"></span>
-        Data Analytics · ML · Optimisation
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Data · Analytics · Optimisation</div>
+        <h1>Hillary<br /><span class="grad">Fransiskus</span></h1>
+        <div class="role"><b>Engineering Systems and Design</b> · Business Analytics and Operations Research · SUTD</div>
+        <p class="bio">
+          I turn messy data into models and tools people can trust. My projects span <strong>GenAI retrieval systems</strong>, <strong>predictive modelling with rigorous validation</strong>, <strong>optimisation</strong> and <strong>business analytics</strong>, from an award-winning RAG prototype with Infineon to a gate-assignment model for Changi Airport.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#featured">View projects <span class="arr">↓</span></a>
+          <a class="btn" href="https://linkedin.com/in/hillaryfransiskus" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+            LinkedIn</a>
+          <a class="btn" href="mailto:hillaryfransiskus88@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me</a>
+        </div>
       </div>
-      <h1 class="hero-name">Hillary<br><span>Fransiskus</span></h1>
-      <div class="hero-role">
-        Engineering Systems & Design &mdash; <span>SUTD</span>
-      </div>
-      <p class="hero-bio">
-        Engineering student specialising in data analytics and operations research.
-        I build ML pipelines, optimisation models, and data-driven solutions —
-        from enterprise RAG systems to sustainability-aligned energy models.
-      </p>
-      <div class="hero-links">
-        <a href="https://linkedin.com/in/hillaryfransiskus" class="hero-link primary" target="_blank">LinkedIn ↗</a>
-        <a href="mailto:hillaryfransiskus88@gmail.com" class="hero-link secondary">Email me</a>
-      </div>
+
+      <aside class="panel" aria-label="Selected results">
+        <div class="panel-head"><span>selected_results</span><span class="lights"><i></i><i></i><i></i></span></div>
+        <a class="res" href="#/p/changi-gates" data-go="changi-gates">
+          <div class="res-title">Changi Terminal 3 gate assignment <small>vs the actual assignment</small></div>
+          <div class="bar"><span>Walking cost</span><div class="track"><div class="fill" data-w="22"></div></div><span class="val">−22%</span></div>
+          <div class="bar"><span>Buffer risk</span><div class="track"><div class="fill" data-w="77"></div></div><span class="val">−77%</span></div>
+          <div class="bar"><span>Util. variance</span><div class="track"><div class="fill" data-w="79"></div></div><span class="val">−79%</span></div>
+        </a>
+        <a class="res" href="#/p/infineon-rag" data-go="infineon-rag">
+          <div class="res-title">Infineon multimodal RAG <small>LLM-judge score, 6-slide benchmark</small></div>
+          <div class="bar"><span>Overall</span><div class="track"><div class="fill" data-w="96"></div></div><span class="val">96%</span></div>
+          <div class="bar"><span>Hit rate</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">100%</span></div>
+          <div class="bar"><span>Fact coverage</span><div class="track"><div class="fill" data-w="97"></div></div><span class="val">97%</span></div>
+        </a>
+        <a class="res" href="#/p/air-quality" data-go="air-quality">
+          <div class="res-title">Air quality regression <small>held-out R², Ridge model</small></div>
+          <div class="bar"><span>First model</span><div class="track"><div class="fill" data-w="67"></div></div><span class="val">0.67</span></div>
+          <div class="bar"><span>Tuned Ridge</span><div class="track"><div class="fill" data-w="96"></div></div><span class="val">0.96</span></div>
+        </a>
+      </aside>
     </div>
 
-    <!-- ABOUT ME CARD -->
-    <div class="about-card">
-      <div class="about-header">
-        <div class="about-title">About Me</div>
+    <div class="stats">
+      <div class="stat"><b id="statProjects">21</b><span>projects documented</span></div>
+      <div class="stat"><b>3</b><span>awards, incl. S$2,500 cohort best project</span></div>
+      <div class="stat"><b>3</b><span>industry partners (Infineon, SATS, MolarData)</span></div>
+      <div class="stat"><b>2028</b><span>B.Eng graduation, SUTD</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-tag">About</span><h2>Education and leadership</h2><div class="sec-line"></div></div>
+      <p class="sec-sub">An engineering degree built around analytics and operations research, with a minor in computer science and three overseas exchange programmes.</p>
+      <div class="about-grid">
+        <div class="box">
+          <h4>Education</h4>
+          <ul class="tl">
+            <li>
+              <div class="when">SEP 2024 – MAY 2028</div>
+              <div class="what">Singapore University of Technology and Design</div>
+              <div class="where">B.Eng Engineering Systems and Design, Minor in Computer Science</div>
+              <div class="note">Specialisation in Business Analytics and Operations Research. SUTD Global Merit Scholarship holder.</div>
+            </li>
+            <li>
+              <div class="when">SEP – DEC 2026</div>
+              <div class="what">University of Ottawa</div>
+              <div class="where">Ottawa, Canada</div>
+              <div class="note">Student exchange programme.</div>
+            </li>
+            <li>
+              <div class="when">SEP – DEC 2025</div>
+              <div class="what">Zhejiang University, TIIDE SUTD × ZJU programme</div>
+              <div class="where">Hangzhou, China</div>
+              <div class="note">Generative AI research with industry partner MolarData, and AI × Beauty coursework.</div>
+            </li>
+            <li>
+              <div class="when">SEP 2025</div>
+              <div class="what">VinUniversity, I&amp;E GEO Experiential Learning</div>
+              <div class="where">Hanoi, Vietnam</div>
+              <div class="note">Champion of the SUTD Innovation and Entrepreneurship Programme 2025 Business Investor Competition.</div>
+            </li>
+          </ul>
+        </div>
+        <div class="stack">
+          <div class="box">
+            <h4>Relevant coursework</h4>
+            <div class="pills">
+              <span class="pill">Data and Business Analytics</span><span class="pill">The Analytics Edge</span><span class="pill">Machine Learning</span><span class="pill">Artificial Intelligence</span><span class="pill">Optimisation</span><span class="pill">Probability and Statistics</span><span class="pill">Heuristics and Systems Theory</span><span class="pill">Manufacturing and Service Operations</span><span class="pill">Data Structures and Algorithms</span><span class="pill">Python in Data Driven World</span>
+            </div>
+          </div>
+          <div class="box">
+            <h4>Leadership</h4>
+            <ul class="tl">
+              <li>
+                <div class="when">FEB 2025 – MAR 2026</div>
+                <div class="what">Welfare Director, Indonesian Culture Club (PADI)</div>
+                <div class="note">Supported welfare for 150 members and peer support for Indonesian students on campus. Project Director for at least two club events, coordinating with the six-member executive committee.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="about-body">
-        <div class="about-row">
-          <span class="about-label">University</span>
-          <span class="about-value">SUTD, Singapore</span>
+    </div>
+  </section>
+
+  <section id="featured">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-tag">Featured</span><h2>Selected work</h2><div class="sec-line"></div></div>
+      <p class="sec-sub">Six projects that best show how I work with data. Open any card for the problem, method and results.</p>
+      <div class="grid featured" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-tag">Archive</span><h2>All projects</h2><div class="sec-line"></div></div>
+      <p class="sec-sub">Coursework, industry collaborations and competitions from Sep 2024 onwards, newest first.</p>
+      <div class="tools">
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="search" id="search" type="search" placeholder="Search projects or tools" aria-label="Search projects" />
         </div>
-        <div class="about-row">
-          <span class="about-label">Degree</span>
-          <span class="about-value">Engineering Systems & Design</span>
-        </div>
-        <div class="about-row">
-          <span class="about-label">Specialisation</span>
-          <span class="about-value">Business Analytics & Operations Research</span>
-        </div>
-        <div class="about-row">
-          <span class="about-label">Scholarship</span>
-          <span class="about-value">SUTD Global Merit Scholarship</span>
-        </div>
-        <div class="about-row">
-          <span class="about-label">Graduation</span>
-          <span class="about-value">May 2028</span>
-        </div>
-        <div class="about-row">
-          <span class="about-label">Languages</span>
-          <span class="about-value">English · Indonesian</span>
-        </div>
-        <div class="about-row">
-          <span class="about-label">Based in</span>
-          <span class="about-value">Singapore</span>
-        </div>
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+      <div class="grid all" id="allGrid"></div>
+      <p class="empty" id="empty">No projects match that search. Try a different word or clear the filter.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-tag">Stack</span><h2>Skills</h2><div class="sec-line"></div></div>
+      <p class="sec-sub">Tools I have used in the projects above.</p>
+      <div class="skills">
+        <div class="box"><h4>Data and ML</h4><div class="pills">
+          <span class="pill">Python</span><span class="pill">pandas</span><span class="pill">NumPy</span><span class="pill">scikit-learn</span><span class="pill">XGBoost</span><span class="pill">R</span><span class="pill">SQL / SQLite</span><span class="pill">Regression</span><span class="pill">Cross-validation</span><span class="pill">Bayesian inference</span></div></div>
+        <div class="box"><h4>GenAI and LLM</h4><div class="pills">
+          <span class="pill">RAG pipelines</span><span class="pill">LLM APIs (Groq)</span><span class="pill">LLM-as-judge evaluation</span><span class="pill">Embeddings (MiniLM, CLIP)</span><span class="pill">EasyOCR</span><span class="pill">ComfyUI</span></div></div>
+        <div class="box"><h4>Optimisation and OR</h4><div class="pills">
+          <span class="pill">Gurobi</span><span class="pill">Julia / JuMP / HiGHS</span><span class="pill">Metaheuristics</span><span class="pill">Linear programming</span><span class="pill">Control theory (MATLAB)</span></div></div>
+        <div class="box"><h4>Data engineering basics</h4><div class="pills">
+          <span class="pill">Python data pipelines</span><span class="pill">Web scraping</span><span class="pill">Data cleaning and validation</span><span class="pill">Data quality checks</span><span class="pill">JSON</span><span class="pill">Firebase</span></div></div>
+        <div class="box"><h4>Tools</h4><div class="pills">
+          <span class="pill">Streamlit</span><span class="pill">Excel</span><span class="pill">Git</span><span class="pill">NetworkX</span><span class="pill">Matplotlib</span><span class="pill">Fusion 360</span></div></div>
+        <div class="box"><h4>Strengths and languages</h4><div class="pills">
+          <span class="pill">Analytical thinking</span><span class="pill">Communication</span><span class="pill">Collaboration</span><span class="pill">Fast learner</span><span class="pill">English</span><span class="pill">Indonesian</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's talk data</h2>
+      <p>Open to data, analytics and operations internships from January to August 2027.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:hillaryfransiskus88@gmail.com">hillaryfransiskus88@gmail.com</a>
+        <a class="btn" href="https://linkedin.com/in/hillaryfransiskus" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="tel:+6582839900">+65 8283 9900</a>
       </div>
     </div>
   </div>
+</main>
+
+<footer>HILLARY FRANSISKUS · SUTD 2028 · SINGAPORE</footer>
+
+<button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="sheet" id="sheet"></div>
 </div>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-header">
-    <span class="section-label">Work</span>
-    <h2 class="section-title">Projects</h2>
-    <div class="section-line"></div>
-  </div>
+<script>
+/* Project data for the portfolio. Edit text here.
+   approach/results items can be a plain string or ["Bold label", "detail"].
+   To add a demo, put the file in /media and add it to a project's media array, for example
+   media: [{type:"video", src:"media/rag-demo.mp4", caption:"Streamlit app walkthrough"}]
+   types: "image" | "video" (mp4/webm file) | "embed" (YouTube or Loom embed URL) */
+window.PROJECTS = [
+{
+  id:"consumer-choice", featured:true, sort:202608,
+  title:"Consumer Choice Modelling", org:"The Analytics Edge (40.016) · SUTD", date:"May – Aug 2026", place:"Singapore", team:"Team of 4",
+  cats:["ai","data"],
+  summary:"Predicting which of four options a survey respondent picks, with a logit model, an XGBoost correction and leakage-safe validation.",
+  metrics:[["1.186","public log-loss"],["1.193","private log-loss"],["14","models in the final blend"]],
+  tags:["Python","R","Multinomial logit","XGBoost","L1 regression","Cross-validation","Covariate shift"],
+  problem:"Predict which of four options (three safety-feature bundles or no purchase) each respondent chooses in a conjoint survey. Scoring used log-loss, so calibrated probabilities mattered more than the top pick.",
+  approach:[
+    ["Fixed the data first.", "Two silent encoding errors were corrected with one-hot encoding, improving log-loss from 1.212 to 1.202 before any new model."],
+    ["Logit core.", "A conditional logit on price and about 19 features, so every coefficient reads as a part-worth."],
+    ["XGBoost as a correction.", "Trained on the logit's own probabilities to fix what it gets wrong, plus L1 regression for diversity."],
+    ["Behavioural features.", "Price rank on screen, price anchoring, segment effects and survey fatigue."],
+    ["Leakage-safe validation.", "Folds grouped by respondent, and a train-test demographic mismatch corrected by reweighting with two cross-checked methods."],
+    ["One change at a time.", "Caught stacked tweaks overfitting the validation split (1.218 vs 1.202) and switched to testing each change against a fixed baseline."],
+    ["Final blend.", "14 models pooled in log space, with the new model's weight chosen to maximise the chance of beating the best earlier score."]
+  ],
+  results:[
+    "1.186 public and 1.193 private log-loss. Most of the gain from tuned blend weights did not carry to unseen respondents, which was reported openly.",
+    "Price is the dominant driver of choice, ahead of segment, survey fatigue and demographics.",
+    "Automated checks on the submission file (row count, valid probabilities, rows summing to 1, no missing values)."
+  ],
+  role:"",
+  limits:"The 14-model blend trades away interpretability, and weights were tuned on the public leaderboard.",
+  media:[], slot:"A chart of public versus private score, or the price-driver plot, would sit well here."
+},
+{
+  id:"changi-gates", featured:true, sort:202608,
+  title:"Metaheuristic Optimisation of Changi Airport Terminal 3 Gate Assignment", org:"Heuristics and Systems Theory (40.018) · SUTD", date:"May – Aug 2026", place:"Singapore", team:"Team of 3",
+  cats:["opt","data"],
+  summary:"Assigning 118 real flights to 31 gates with four metaheuristics, benchmarked against an exact Gurobi solution.",
+  metrics:[["−22%","walking cost"],["−77%","tight-turnaround risk"],["−79%","utilisation variance"]],
+  tags:["Python","Simulated annealing","Tabu search","GRASP","NSGA-II","Gurobi","NetworkX","Web scraping"],
+  problem:"Assign one real day of departures (118 flights, 31 gates) to cut passenger walking, tight turnarounds and uneven gate use, without overlaps or size conflicts.",
+  approach:[
+    ["Built the data.", "Scraped the schedule, added aircraft types and seat capacities, and computed walking distances from the terminal map with Dijkstra's algorithm in NetworkX."],
+    ["One solver table.", "Merged everything into a 3,813-row flight-by-gate table, with four passenger-flow scenarios for the missing flow data."],
+    ["Fair weights.", "An NSGA-II Pareto front set the objective weights so no objective dominates by its units."],
+    ["Four methods.", "Hill climbing, simulated annealing, tabu search and a hybrid, each from random and GRASP starts with five restarts."],
+    ["Exact benchmark.", "A 12-flight instance solved to optimality with Gurobi to validate the heuristics."]
+  ],
+  results:[
+    "Within about 1–1.5% of the optimum from a random start, and about 0.1% from a GRASP start.",
+    "Against the real assignment: walking cost −21.8%, buffer risk −77.1%, utilisation variance −78.6%, zero overlaps.",
+    "Stable across all four scenarios and a 0.1× to 10× walking-weight sweep. Heavily loaded aircraft moved to more accessible gates."
+  ],
+  role:"",
+  limits:"Improves the three modelled objectives only, and passenger-flow shares are scenario assumptions.",
+  media:[], slot:"The actual-versus-optimised gate chart and the algorithm convergence plot are ideal pictures for this page."
+},
+{
+  id:"infineon-rag", featured:true, sort:202605,
+  title:"Multi-Modal RAG System for Infineon Technologies", org:"Data and Business Analytics (40.011) · SUTD × Infineon", date:"Jan – May 2026", place:"Singapore", team:"Team of 5",
+  cats:["ai","data"], award:"Credit Bureau Singapore Data and Business Analytics Project Award 2026 (S$2,500)",
+  summary:"A retrieval-augmented generation pilot that makes charts and diagrams in slide decks searchable, with a four-tier LLM-judge evaluation.",
+  metrics:[["96%","LLM-judge score, 6-slide benchmark"],["40%","slide content missed by text-only search"],["S$2,500","cohort best-project award"]],
+  tags:["Python","RAG","EasyOCR","MiniLM","CLIP","Llama 4 Scout","Streamlit","LLM-as-judge"],
+  problem:"Infineon's text-only search missed up to 40% of slide content locked in charts and diagrams, costing engineers an estimated 8–12 hours a week of manual review.",
+  approach:[
+    ["Offline indexing.", "Each slide is read with EasyOCR and captioned by Llama-4-Scout, so captioning stays out of the live query path."],
+    ["Slide-type routing.", "Text-heavy and visual-heavy slides use different primary text for retrieval."],
+    ["Dual index.", "MiniLM text embeddings and CLIP image embeddings, with every slide logged in a traceable JSON knowledge base."],
+    ["Fused retrieval.", "0.75 text + 0.25 image similarity, chosen by testing (12 points better than equal weights), then answer-based re-ranking."],
+    ["Grounded answers.", "The model reads exact values from the retrieved slide images at temperature zero."],
+    ["Streamlit app.", "Chat with adjustable settings, source cards showing scores and slide images, a slide library and an in-app manual."]
+  ],
+  results:[
+    "96% overall on a six-slide benchmark (100% hit rate, 97% fact coverage, 92% answer quality), judged by an independent Llama-3.3-70B.",
+    "77% overall on a harder 36-slide report, where multi-slide questions were the weak point.",
+    "Three failure modes traced to design gaps, each with a proposed fix. Named the cohort's top project of 2026."
+  ],
+  role:"",
+  limits:"API rate limits, OCR struggles with handwriting, and single-pass retrieval cannot combine slides outside the top results.",
+  media:[], slot:"A screen recording of the Streamlit app (ask a question, see the source cards) is the best demo for this project. An architecture diagram would also help."
+},
+{
+  id:"carbon-dispatch", featured:true, sort:202605,
+  title:"Cost-Optimal Power Dispatch Under Carbon Constraints", org:"Optimisation · SUTD", date:"Jan – May 2026", place:"Singapore", team:"Team of 5",
+  cats:["opt"],
+  summary:"A year-long, half-hourly dispatch model in Julia where an adaptive carbon price keeps emissions within a budget.",
+  metrics:[["17,520","half-hourly periods modelled"],["100,000","generators solved in under 2 min"],["6-panel","analysis figure"]],
+  tags:["Julia","JuMP","HiGHS","Linear programming","Online gradient descent","Python"],
+  problem:"How can a power system stay within an annual emissions budget without overpaying for electricity?",
+  approach:[
+    ["Single-period LP.", "Economic load dispatch for 100 real generators, explained as merit-order dispatch."],
+    ["Scalability test.", "100,000 synthetic generators solved to optimality in under two minutes."],
+    ["Full year.", "17,520 half-hourly periods with real demand, solar, imports, a reserve requirement and a carbon tax."],
+    ["Adaptive carbon price.", "A debt-aware ratchet controller adjusts the penalty after each period to track an emissions glide path."],
+    ["Iterated.", "Fixed failure modes version by version, such as instability near year end."]
+  ],
+  results:[
+    "Finishes the year slightly under the emissions budget.",
+    "All tested learning rates reach the same annual total, differing only in the path of the penalty.",
+    "Communicated through a six-panel figure and a research poster."
+  ],
+  role:"",
+  limits:"Midterm cost curves are proxies, and the grid is modelled as a single node.",
+  media:[], slot:"The six-panel analysis figure (penalty trajectory, dispatch mix, cumulative emissions against the glide path) is a natural hero image."
+},
+{
+  id:"air-quality", featured:true, sort:202508,
+  title:"Air Quality Regression for the Jing-Jin-Ji Region", org:"Data Driven World and Modelling Uncertainty · SUTD", date:"May – Aug 2025", place:"Singapore", team:"Team of 5",
+  cats:["data"],
+  summary:"Regression analysis of a 31-year PM2.5 dataset to show which pollution sources move total pollution the most.",
+  metrics:[["0.67 → 0.96","held-out R², Ridge model"],["17 → 7","RMSE"],["31 years","of annual data"]],
+  tags:["Python","pandas","NumPy","scikit-learn","Ridge regression","Excel","Multicollinearity"],
+  problem:"Which sources (industry, vehicles, waste burning, energy, agriculture) drive PM2.5 in the Jing-Jin-Ji region, so policymakers know where to act?",
+  approach:[
+    ["Compiled the data.", "31 years (1995–2025) from published studies and emission inventories."],
+    ["Validated it.", "Checked duplicates, missing values and types in pandas, and used a correlation matrix to spot multicollinearity."],
+    ["From scratch.", "Linear regression with gradient descent in NumPy as the baseline."],
+    ["Tuned Ridge.", "Standardised features and tuned regularisation on a validation set."],
+    ["Excel cross-check.", "Built from one predictor to four, dropping agriculture once it proved insignificant."]
+  ],
+  results:[
+    "Held-out R² rose from about 0.67 to 0.96 and RMSE fell from about 17 to 7, checked with residual plots.",
+    "Flagged near-perfect correlation between energy production and vehicle emissions, which limits how coefficients can be read."
+  ],
+  role:"",
+  limits:"Few annual observations and correlated sources, so coefficients are associations, not causes.",
+  media:[], slot:"The actual-versus-predicted plot and the correlation matrix would make a clear picture for this page."
+},
+{
+  id:"patch-mi-up", featured:true, sort:202509,
+  title:"Patch Mì Up: Upcycled Fashion Venture and Investor Pitch", org:"I&E × VinUni GEO Experiential Learning 2025 · SUTD and VinUni", date:"Sep 2025", place:"Hanoi, Vietnam", team:"Team of 4",
+  cats:["biz"], award:"Champion, SUTD Innovation and Entrepreneurship Programme 2025 Business Investor Competition",
+  summary:"A two-week business plan, competitor gap analysis and five-year forecast for an upcycled-fashion venture, pitched to investors.",
+  metrics:[["$60K → $600K","five-year revenue forecast"],["Year 2","break-even"],["$100K","seed investment plan"]],
+  tags:["Market analysis","Competitor analysis","Financial forecasting","Investor pitch","Business model"],
+  problem:"Vietnam produces about 250,000 tonnes of pre-consumer textile waste a year. Could a youth brand turn it into affordable, stylish clothing?",
+  approach:[
+    ["Market gap.", "Thrift is cheap but unstylish, sustainable brands are stylish but pricey, fast fashion is cheap but wasteful."],
+    ["Business model.", "Upcycled apparel, paid workshops, CSR textile drives and e-commerce."],
+    ["Go-to-market.", "TikTok-led marketing with four retention levers."],
+    ["Financials.", "Five-year forecast by revenue stream and cost line, plus a $100K seed plan for a 12–18 month runway."]
+  ],
+  results:[
+    "Champion of the SUTD I&E Programme 2025 Business Investor Competition.",
+    "Full early-stage funnel, from problem to investor pitch, delivered in two weeks."
+  ],
+  role:"",
+  limits:"Forecast figures are pitch assumptions, not observed results.",
+  media:[], slot:"The pitch deck's competitor slide, the forecast chart or a team photo would suit this page."
+},
+{
+  id:"sats-planning", sort:202608,
+  title:"Aggregate Planning for Airline In-Flight Catering", org:"Manufacturing and Service Operations (40.012) · SUTD × SATS Country Foods", date:"May – Aug 2026", place:"Singapore", team:"Team of 4",
+  cats:["opt","biz"],
+  summary:"A supply-chain map, Excel baseline plan and Python minimum-cost model for an industry case, plus an evaluation of SATS' planning against S&OP frameworks.",
+  metrics:[["$32.52M → $32.22M","baseline versus optimised cost"],["300","pallet Singapore warehouse"],["9","period planning horizon"]],
+  tags:["Python","Excel","Aggregate planning","S&OP","Supply chain","Cost modelling"],
+  problem:"How should SATS plan airline meal supply from overseas kitchens at minimum cost, and how does its real process compare with best practice?",
+  approach:[
+    ["Mapped the chain.", "Suppliers, kitchens in Thailand, China and India, ocean freight and a 300-pallet Singapore warehouse."],
+    ["Excel baseline.", "A chase plan over nine periods costing production, outsourcing and holding."],
+    ["Python model.", "Minimum-cost plan deciding production, inventory and outsourcing across the whole horizon."],
+    ["Process review.", "Evaluated SATS' demand and supply planning against S&OP and aggregate-planning frameworks."]
+  ],
+  results:[
+    "Optimised plan about $0.3M (0.9%) cheaper than the chase baseline.",
+    "SATS runs a mature S&OP cycle. Its SKU-level planning trades forecast smoothing for visibility over each product."
+  ],
+  role:"",
+  limits:"Costs come from the case materials, at planning-level detail.",
+  media:[], slot:"A supply-chain map or the baseline versus optimised cost chart would work well."
+},
+{
+  id:"ecosystem-control", sort:202608,
+  title:"Equilibrium Analysis, Stabilisation and State Estimation of a Discrete-Time Ecosystem Model", org:"Heuristics and Systems Theory (40.018) · SUTD", date:"May – Aug 2026", place:"Singapore", team:"Team of 3",
+  cats:["opt","data"],
+  summary:"Controller and observer design for a three-species conservation model, certified stable two independent ways.",
+  metrics:[["5,000","equilibria swept"],["Rank 3","controllability and observability"],["6 poles","verified inside the unit circle"]],
+  tags:["MATLAB","Python","Pole placement","Luenberger observer","Lyapunov stability","Linearisation"],
+  problem:"Can fox suppression alone steer a mouse–fox–dingo system to coexistence, using only mouse surveys as measurement?",
+  approach:[
+    ["Equilibria.", "Derived all equilibrium branches and swept 5,000 to pick the least unstable coexistence point."],
+    ["Checks.", "Confirmed controllability and observability (rank 3) in MATLAB and Python."],
+    ["Controller and observer.", "Pole placement for feedback, and a Luenberger observer by duality."],
+    ["Stability proof.", "Certified again with the discrete Lyapunov equation and the separation principle."]
+  ],
+  results:[
+    "In nonlinear simulation, feedback converges in about 15 cycles and the observer in about 25.",
+    "Stays valid for disturbances up to about 1.5× the base shift."
+  ],
+  role:"",
+  limits:"Illustrative parameters, and linear guarantees apply only near the operating point.",
+  media:[], slot:"A plot of states converging to the equilibrium under feedback would be a good picture."
+},
+{
+  id:"bayesian-regression", sort:202605,
+  title:"Bayesian Linear Regression: Posterior Derivation and Predictive Inference", org:"Probability and Statistics · SUTD", date:"Jan – May 2026", place:"Singapore", team:"Team of 5",
+  cats:["data"],
+  summary:"Proving the posterior and predictive distributions for Bayesian linear regression, then implementing both in Python.",
+  metrics:[["30","data points"],["2 routes","hand and code checks"],["Python","NumPy, SciPy, Matplotlib"]],
+  tags:["Python","NumPy","SciPy","Bayesian inference","Linear regression"],
+  problem:"Derive Bayesian linear regression from first principles and apply it to a 30-point dataset.",
+  approach:[
+    ["Posterior.", "Derived the weight posterior from a Gaussian likelihood and prior by completing the square."],
+    ["Predictive.", "Split prediction uncertainty into weight uncertainty and irreducible noise."],
+    ["Implementation.", "Closed-form updates in Python, plotting prior, posterior and predictive samples."]
+  ],
+  results:[
+    "Showed how one observation updates only the intercept, while full data pins down the slope.",
+    "Every number checked by hand and in code."
+  ],
+  role:"",
+  limits:"A small, course-specified dataset and prior.",
+  media:[], slot:"The prior versus posterior sampled-lines plot would make a clear picture."
+},
+{
+  id:"molardata-scene", sort:202512,
+  title:"Physically Grounded Scene Composition", org:"Zhejiang University TIIDE (SUTD × ZJU) · with MolarData", date:"Sep – Dec 2025", place:"Hangzhou, China", team:"Team of 5",
+  cats:["ai"],
+  summary:"A concept for physics-aware image editing that adds missing supports when generative models draw floating objects, with data labelling for training.",
+  metrics:[["4","support rules specified"],["GNN + ControlNet","proposed architecture"],["5","team members"]],
+  tags:["Generative AI","Data labelling","Computer vision","Concept design","Market analysis"],
+  problem:"Image generators draw floating chandeliers and thin, disconnected pillars, so designers spend longer fixing the physics than drawing from scratch.",
+  approach:[
+    ["Concept.", "Intelligent Structural Inpainting checks each generated object and adds the missing support, such as a chain or pillar."],
+    ["Rules.", "Four support rules based on gravity, contact points and load path."],
+    ["Proposed design.", "Depth maps, a graph neural network for support relationships and a ControlNet adapter."],
+    ["Data.", "Annotated physics scenes for training, plus image labelling and annotation work."]
+  ],
+  results:[
+    "Presented the concept and market positioning against OpenAI, NVIDIA Omniverse and game engines.",
+    "Architecture presented as a design, not a built system."
+  ],
+  role:"",
+  limits:"A concept study. The model was not trained within the programme.",
+  media:[], slot:"A concept slide or a before-and-after floating-object image would work well."
+},
+{
+  id:"ai-beauty", sort:202512,
+  title:"AI × Beauty: Culturally Personalised Bridal Campaign and Wedding Web App", org:"Zhejiang University TIIDE (SUTD × ZJU), Course II", date:"Sep – Dec 2025", place:"Hangzhou, China", team:"Team of 3",
+  cats:["ai","biz"],
+  summary:"A ComfyUI image-generation campaign for a luxury beauty brand and a culture-education wedding web app built with an AI coding assistant.",
+  metrics:[["5","culture-specific bridal looks"],["SDXL + InstantID","face-preserving generation"],["0","frameworks, plain HTML/CSS/JS"]],
+  tags:["ComfyUI","Stable Diffusion XL","InstantID","JavaScript","Prompt design","Campaign strategy"],
+  problem:"How can generative AI personalise a bridal beauty campaign across cultures without flattening them?",
+  approach:[
+    ["Campaign.", "Brand tone, audience and five culture-specific bridal looks."],
+    ["Generation.", "ComfyUI with SDXL and InstantID, so the user's own face is kept while makeup and attire change."],
+    ["Web app.", "Plain HTML, CSS and JavaScript with a chat advisor, attire recommendations, a quiz and a matching game."]
+  ],
+  results:[
+    "Both assignments presented in December 2025.",
+    "Framed AI as a supporting tool, not a cultural authority."
+  ],
+  role:"",
+  limits:"Cultural looks are stylised and would need review by practitioners.",
+  media:[], slot:"The campaign images and a screen recording of the web app are ideal here."
+},
+{
+  id:"solar-fan", sort:202508,
+  title:"Solar-Retrofit of a Foldable Handheld Fan", org:"Designing Energy Systems · SUTD", date:"May – Aug 2025", place:"Singapore", team:"Team of 2",
+  cats:["eng"],
+  summary:"Sizing and building a solar charging retrofit, then proving with bench measurements that it changed the energy source and not the load.",
+  metrics:[["≈ 0.24 W","average panel output needed"],["≈ 1%","change in fan power draw"],["6 V, 1 W","solar panel"]],
+  tags:["Energy systems","Circuit design","MPPT charging","Measurement","NASA POWER data"],
+  problem:"Power a small USB device with solar energy instead of mains electricity, and prove the change works.",
+  approach:[
+    ["Screened ideas.", "Seven candidate devices narrowed to three, then a fan."],
+    ["Sized it.", "About 0.24 W average panel output needed at four peak-sun hours a day."],
+    ["Built it.", "A 6 V, 1 W panel, MPPT charge controller and 3.7 V battery in an acrylic housing."],
+    ["Measured it.", "Power at all four speeds before and after, plus charging current in different light."]
+  ],
+  results:[
+    "Fan power draw unchanged within about 1%.",
+    "Charge time and runtime estimated from NASA POWER sun-hour data."
+  ],
+  role:"",
+  limits:"The housing is bulkier than the original handle.",
+  media:[], slot:"A photo of the finished fan with the panel, or the power measurement table."
+},
+{
+  id:"puffety", sort:202504,
+  title:"Puffety: Pool Safety Companion Robot", org:"Design Thinking and Innovation · SUTD", date:"Jan – Apr 2025", place:"Singapore", team:"Team of 5",
+  cats:["eng"], award:"DIVE Baby Shark Fund (S$6,000)",
+  summary:"A pufferfish-inspired robot that follows a swimmer and inflates a buoyant air bag when a rescue is triggered.",
+  metrics:[["S$6,000","DIVE Baby Shark Fund"],["~15","concepts screened"],["2","prototypes of the puffing mechanism"]],
+  tags:["Robotics","Prototyping","User research","Fusion 360","Mechanism design"],
+  problem:"How could a companion robot help a swimmer in distress before a lifeguard arrives?",
+  approach:[
+    ["Research.", "Pool data, journey maps for five personas, and interviews with lifeguards and visitors."],
+    ["Concept.", "About 15 ideas screened down to a fish robot paired with a wristband."],
+    ["Puffing mechanism.", "A solenoid opens a CO2 canister to inflate a buoyant bag, built as a test rig and then in the robot."],
+    ["Integration.", "Combined with the swimmer-following and wristband-trigger subsystems."]
+  ],
+  results:[
+    "Iterated from swim and detection tests in the pool.",
+    "Awarded the DIVE Baby Shark Fund of S$6,000."
+  ],
+  role:"",
+  limits:"Tested in the pool only, with open water left for future work.",
+  media:[], slot:"This is the strongest place for a demo video of the robot and a photo of the puffing mechanism."
+},
+{
+  id:"fm-transmitter", sort:202504,
+  title:"Reverse Engineering and FM Transmitter Design-Build", org:"Technological World · SUTD", date:"Jan – Apr 2025", place:"Singapore", team:"Team of 4",
+  cats:["eng"],
+  summary:"Three reverse-engineering activities that ended with a hand-built variable capacitor and a working FM transmitter.",
+  metrics:[["21 dB","signal above noise floor"],["≈ 28 pF","resonance capacitance calculated"],["3","build activities"]],
+  tags:["Electronics","Physics modelling","3D printing","Software-defined radio","Measurement"],
+  problem:"Explain real devices with physics, predict their behaviour, then compare with measurement.",
+  approach:[
+    ["Teardowns.", "A capacitor and an induction cooker, modelled from measured dimensions."],
+    ["Variable capacitor.", "Compared three designs, then built and calibrated a concentric-cylinder version."],
+    ["Transmitter.", "Designed the resonant circuit for 30 MHz from a measured 1 µH inductor."]
+  ],
+  results:[
+    "Music received on a software-defined radio, 21 dB above the noise floor, likely on a harmonic."
+  ],
+  role:"",
+  limits:"The received peak was a harmonic, not the design frequency.",
+  media:[], slot:"A photo of the built transmitter and the spectrum screenshot would be ideal."
+},
+{
+  id:"terrain-qol", sort:202504,
+  title:"Terrain vs. Quality of Life: Wellington vs. Christchurch", org:"Modelling Space and Systems · SUTD", date:"Jan – Apr 2025", place:"Singapore", team:"Team of 4",
+  cats:["data"],
+  summary:"A source-backed model linking terrain to transport access and quality of life, plus multivariable calculus on elevation contour maps.",
+  metrics:[["2","cities compared"],["Q = aT² + bT + X + d","quadratic model"],["3","formats communicated"]],
+  tags:["Modelling","Multivariable calculus","Data comparison","Report writing"],
+  problem:"Does hilly terrain lower quality of life by making transport harder to reach?",
+  approach:[
+    ["Framing.", "Compared hilly Wellington with flat Christchurch."],
+    ["Evidence.", "Tested assumptions with commuting time, energy use and the Happy City Index."],
+    ["Model.", "Quality of life as a quadratic function of a transport-access index."],
+    ["Calculus.", "Read elevation and rainfall contour maps to recommend development sites."]
+  ],
+  results:[
+    "Delivered as a report, slides and a recorded video."
+  ],
+  role:"",
+  limits:"Simplifies transport and holds other quality-of-life factors equal.",
+  media:[], slot:""
+},
+{
+  id:"aging-population", sort:202504,
+  title:"Economic Modelling of Aging Population and Birth Rate", org:"Modelling Space and Systems · SUTD", date:"Jan – Apr 2025", place:"Singapore", team:"Team of 4",
+  cats:["data"],
+  summary:"A quadratic regression of GDP growth on fertility rate, compared across Singapore, South Korea and Japan.",
+  metrics:[["1960–2023","Singapore data range"],["≈ 3","births per woman at the turning point"],["3","countries compared"]],
+  tags:["Regression","Excel","Policy analysis","Data visualisation"],
+  problem:"Could higher birth rates ease the economic strain of Singapore's ageing population?",
+  approach:[
+    ["Variables.", "GDP growth against fertility rate, 1960–2023."],
+    ["Model.", "Quadratic regression with stated assumptions."],
+    ["Comparison.", "Checked the pattern against South Korea and Japan."]
+  ],
+  results:[
+    "Growth falls with fertility, with a turning point near three births per woman, matching Korea and Japan.",
+    "Written up as a problem statement, an executive summary and a technical report."
+  ],
+  role:"",
+  limits:"Shows correlation, not causation, and cannot capture policy shocks.",
+  media:[], slot:""
+},
+{
+  id:"styrofoam-lca", sort:202502,
+  title:"Life Cycle Assessment of Styrofoam Canteen-Box Alternatives", org:"Science for a Sustainable World · SUTD", date:"Jan – Feb 2025", place:"Singapore", team:"Team of 4",
+  cats:["eng","data"],
+  summary:"A comparative energy-based LCA of three container options for the campus canteen, with three recommended strategies.",
+  metrics:[["3","container options compared"],["0.85 L","functional unit container"],["1 month","functional unit period"]],
+  tags:["Life cycle assessment","Sustainability","Data visualisation","Double Diamond"],
+  problem:"What should replace single-use styrofoam takeaway boxes at the SUTD canteen?",
+  approach:[
+    ["Scope.", "Energy as the indicator, one month of use at three takeaways a week."],
+    ["Inventory.", "Stage-by-stage energy for foam, reusable plastic and sugar-cane fibre."],
+    ["Chart.", "A stacked chart showing which life-cycle stage drives each option's impact."]
+  ],
+  results:[
+    "Reusable plastic carried the largest monthly energy burden, mostly from polymer production.",
+    "Recommended plant-fibre boxes, maximising reuse, and phasing out styrofoam."
+  ],
+  role:"",
+  limits:"Energy is the only indicator, with usage assumptions stated.",
+  media:[], slot:"The stacked-column impact chart would make a good picture."
+},
+{
+  id:"parachute-aid", sort:202412,
+  title:"Parachute Delivery System for Humanitarian Aid", org:"Design Thinking Project 1 · SUTD", date:"Sep – Dec 2024", place:"Singapore", team:"Team of 5",
+  cats:["eng","data"],
+  summary:"An airdrop concept for relief supplies, backed by a drag model solved in closed form and validated against IMU measurements.",
+  metrics:[["≈ 2%","model error versus measured drop"],["R² ≈ 0.995","canopy mass regression"],["16","anchor points chosen"]],
+  tags:["Python","Modelling","IMU data","Root-finding","Prototyping"],
+  problem:"Deliver relief supplies by air to civilians in Kayah State, Myanmar, where road access is blocked.",
+  approach:[
+    ["Physics model.", "Quadratic-drag descent solved analytically, with a closed-form flight time."],
+    ["Calibration.", "Canopy mass and drag fitted from measurements and IMU data."],
+    ["Trade-off.", "Balanced landing speed against flight time, with a Python secant-method solver."],
+    ["Prototyping.", "Tested 8, 12 and 16 anchor layouts on replica parachutes."]
+  ],
+  results:[
+    "Predicted and measured velocities agreed within about 2%.",
+    "The 16-anchor layout performed best on descent speed and landing impact."
+  ],
+  role:"",
+  limits:"Tested on small replicas and short drops.",
+  media:[], slot:"A photo or video of the replica parachute drop would be good here."
+},
+{
+  id:"parachute-modelling", sort:202412,
+  title:"Parachute Terminal Velocity Modelling and Parameter Estimation", org:"Modelling and Analysis · SUTD", date:"Sep – Dec 2024", place:"Singapore", team:"Team of 4",
+  cats:["data"],
+  summary:"Turning 18 noisy accelerometer drops into a calibrated drag constant, solved analytically.",
+  metrics:[["18","drops, nine radii"],["500 Hz","accelerometer sampling"],["C* ≈ 5.9","fitted drag constant"]],
+  tags:["Excel","Signal processing","Least squares","Parameter estimation"],
+  problem:"Estimate a parachute's drag constant from accelerometer drops at nine canopy sizes.",
+  approach:[
+    ["Signal processing.", "Calibrated sensor offsets and integrated acceleration to get terminal velocity in Excel."],
+    ["Data judgement.", "Excluded one impossible drop and flagged inconsistent trials."],
+    ["Fit.", "Regressed mass on canopy area, then solved the drag constant analytically."]
+  ],
+  results:[
+    "Closed-form estimate C* ≈ 5.9, proven to be the global minimum.",
+    "Residuals match trial-to-trial scatter, so noise, not the model, limits accuracy."
+  ],
+  role:"",
+  limits:"Limited by measurement noise and few trials.",
+  media:[], slot:""
+},
+{
+  id:"poll-app", sort:202412,
+  title:"Poll Application: Open-Source Survey Platform", org:"Computational Thinking for Design · SUTD", date:"Sep – Dec 2024", place:"Singapore", team:"Team of 7",
+  cats:["eng","data"],
+  summary:"A Python and Firebase polling app with authentication, three poll types and vote-integrity rules in the data layer.",
+  metrics:[["3","poll types"],["7","developers"],["Firebase","auth and realtime database"]],
+  tags:["Python","Firebase","NoSQL","Authentication","Input validation"],
+  problem:"Build an open-source, ad-free alternative to mainstream survey tools.",
+  approach:[
+    ["Auth.", "Firebase sign-up, login and password reset with clear error messages."],
+    ["Data model.", "NoSQL polls and votes collections linked by poll ID."],
+    ["Integrity.", "Input validation everywhere, and changed votes replace old ones instead of double-counting."],
+    ["Teamwork.", "Separated data and interface code with documented functions for seven developers."]
+  ],
+  results:[
+    "A working app with poll management, live tallies and per-poll FAQs."
+  ],
+  role:"",
+  limits:"Command-line interface only.",
+  media:[], slot:""
+},
+{
+  id:"rubber-band-car", sort:202412,
+  title:"Rubber-Band-Powered Toy Car", org:"The Physical World · SUTD", date:"Sep – Dec 2024", place:"Singapore", team:"Team of 5",
+  cats:["eng"],
+  summary:"A 3D-printed car powered by rubber bands, designed from energy calculations and iterated from test failures.",
+  metrics:[["2.5 m in 5 s","target with 200 g payload"],["4","rubber bands after iteration"],["Multi-stage","verification plan"]],
+  tags:["CAD","3D printing","Energy calculations","Testing"],
+  problem:"Cover 2.5 m in 5 seconds with a 200 g load over obstacles, powered only by rubber bands.",
+  approach:[
+    ["Energy budget.", "Estimated the energy needed for speed, steps and friction."],
+    ["Design.", "Low centre of gravity, large wheels and rubber tyres for grip."],
+    ["Iteration.", "More, thinner bands for torque, and a one-piece chassis to stop a loose axle."]
+  ],
+  results:[
+    "A staged test plan with a measurable check at each step, and documented fixes for remaining weaknesses."
+  ],
+  role:"",
+  limits:"Planned bearing upgrade not yet tested.",
+  media:[], slot:""
+}
+];
 
-  <div class="projects-grid">
+</script>
+<script>
+(function () {
+  var P = window.PROJECTS.map(function (p, i) { p._i = i; return p; });
+  P.sort(function (a, b) { return b.sort - a.sort || a._i - b._i; });
+  var CATS = [["all", "All"], ["ai", "AI and ML"], ["data", "Data and Statistics"], ["opt", "Optimisation and Operations"], ["biz", "Business and Strategy"], ["eng", "Engineering and Design"]];
+  var CATNAME = { ai: "AI and ML", data: "Data and Statistics", opt: "Optimisation and Operations", biz: "Business and Strategy", eng: "Engineering and Design" };
+  var CATSHORT = { ai: "AI and ML", data: "Data and Stats", opt: "Optimisation", biz: "Business", eng: "Engineering" };
+  var CATCOL = { all: "var(--cyan)", ai: "var(--violet)", data: "var(--cyan)", opt: "var(--blue)", biz: "var(--amber)", eng: "var(--green)" };
+  var state = { cat: "all", q: "" };
+  var lastFocus = null, currentId = null;
 
-    <!-- 1. Multi-Modal RAG -->
-    <div class="project-card">
-      <div class="card-header">
-        <span class="card-type">NLP</span>
-        <span class="card-date">Jan – May 2026</span>
-      </div>
-      <div>
-        <div class="project-title">Multi-Modal RAG System</div>
-        <div class="project-org">SUTD × Infineon Technologies</div>
-        <div class="award-badge">🏆 Top Project — Credit Bureau Singapore Data and Business Analytics Project Award 2026</div>
-      </div>
-      <ul class="project-highlights">
-        <li>Built a Retrieval-Augmented Generation system for enterprise knowledge retrieval across text and image documents</li>
-        <li>Integrated EasyOCR, Groq, and MiniLM — achieving ≥75% accuracy with ≤1 min runtime</li>
-        <li>Designed and built a 3-page Streamlit frontend; wired to backend for seamless end-to-end UX</li>
-      </ul>
-      <div class="card-tags">
-        <span class="card-tag">Python</span>
-        <span class="card-tag">Streamlit</span>
-        <span class="card-tag">EasyOCR</span>
-        <span class="card-tag">Groq</span>
-        <span class="card-tag">MiniLM</span>
-        <span class="card-tag">RAG</span>
-      </div>
-    </div>
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function byId(id) { return document.getElementById(id); }
 
-    <!-- 2. ELD Optimisation -->
-    <div class="project-card">
-      <div class="card-header">
-        <span class="card-type">Optimisation · OR</span>
-        <span class="card-date">Jan – May 2026</span>
-      </div>
-      <div>
-        <div class="project-title">Economic Load Dispatch Optimisation</div>
-        <div class="project-org">SUTD — Singapore 2050 Sustainability</div>
-      </div>
-      <ul class="project-highlights">
-        <li>Modelled optimal-cost power dispatch under carbon emission constraints for a single-period ELD problem</li>
-        <li>Validated against medium-scale and Singapore-scale energy systems using Julia</li>
-        <li>Aligned solution framework with Singapore's 2050 net-zero sustainability roadmap</li>
-      </ul>
-      <div class="card-tags">
-        <span class="card-tag">Python</span>
-        <span class="card-tag">Julia</span>
-        <span class="card-tag">Optimisation</span>
-        <span class="card-tag">Operations Research</span>
-      </div>
-    </div>
+  /* theme */
+  byId("themeBtn").addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("hf-theme", next); } catch (e) {}
+  });
 
-    <!-- 3. Air Pollution Regression -->
-    <div class="project-card">
-      <div class="card-header">
-        <span class="card-type">Data Analytics</span>
-        <span class="card-date">May – Aug 2025</span>
-      </div>
-      <div>
-        <div class="project-title">Air Pollution Regression Model</div>
-        <div class="project-org">SUTD — Jing-Jin-Ji Region, China</div>
-      </div>
-      <ul class="project-highlights">
-        <li>Built a multiple linear regression model predicting the impact of 5 factors on regional air pollution</li>
-        <li>Implemented in Python; cleaned and transformed raw datasets in Excel</li>
-        <li>Iterated on feature selection to maximise model accuracy and interpretability</li>
-      </ul>
-      <div class="card-tags">
-        <span class="card-tag">Python</span>
-        <span class="card-tag">Regression</span>
-        <span class="card-tag">Data Cleaning</span>
-        <span class="card-tag">Excel</span>
-        <span class="card-tag">scikit-learn</span>
-      </div>
-    </div>
+  function card(p, compact) {
+    var a = el("a", "card" + (compact ? " compact" : ""));
+    a.href = "#/p/" + p.id;
+    a.style.setProperty("--c", CATCOL[p.cats[0]]);
+    a.addEventListener("click", function (e) { e.preventDefault(); go(p.id); });
+    var top = el("div", "top");
+    top.appendChild(el("span", "cat", CATSHORT[p.cats[0]]));
+    top.appendChild(el("span", "", p.date));
+    a.appendChild(top);
+    a.appendChild(el("h3", "", p.title));
+    a.appendChild(el("div", "org", p.org));
+    if (p.award) a.appendChild(el("div", "award", "🏆 " + p.award));
+    a.appendChild(el("p", "sum", p.summary));
+    if (p.metrics && p.metrics.length) {
+      var m = el("div", "mets");
+      p.metrics.slice(0, 3).forEach(function (x) { var d = el("div", "met"); d.appendChild(el("b", "", x[0])); d.appendChild(el("span", "", x[1])); m.appendChild(d); });
+      a.appendChild(m);
+    }
+    var tg = el("div", "tags");
+    p.tags.slice(0, compact ? 4 : 5).forEach(function (t) { tg.appendChild(el("span", "tag", t)); });
+    a.appendChild(tg);
+    var more = el("span", "more", "View project "); more.appendChild(el("span", "arr", "→"));
+    a.appendChild(more);
+    return a;
+  }
 
-    <!-- 4. Scene Composition -->
-    <div class="project-card">
-      <div class="card-header">
-        <span class="card-type">Research · Image Generation</span>
-        <span class="card-date">Sep – Dec 2025</span>
-      </div>
-      <div>
-        <div class="project-title">Physically Grounded Scene Composition</div>
-        <div class="project-org">Zhejiang University × MolarData 整数智能</div>
-      </div>
-      <ul class="project-highlights">
-        <li>Researched engineering approaches to physically grounded image generation using machine learning</li>
-        <li>Led data training preparation — image labelling and annotation pipelines for model training</li>
-        <li>Conducted at Zhejiang University, Hangzhou as part of the international TIIDE programme</li>
-      </ul>
-      <div class="card-tags">
-        <span class="card-tag">Data Labelling</span>
-        <span class="card-tag">Image Generation</span>
-      </div>
-    </div>
+  function renderFeatured() {
+    var g = byId("featuredGrid");
+    P.filter(function (p) { return p.featured; }).forEach(function (p) { g.appendChild(card(p, false)); });
+  }
+  function matches(p) {
+    if (state.cat !== "all" && p.cats.indexOf(state.cat) < 0) return false;
+    if (!state.q) return true;
+    var hay = (p.title + " " + p.summary + " " + p.org + " " + p.tags.join(" ")).toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function renderAll() {
+    var g = byId("allGrid"); g.innerHTML = "";
+    var list = P.filter(matches);
+    list.forEach(function (p) { g.appendChild(card(p, true)); });
+    byId("count").textContent = list.length + " of " + P.length + " projects";
+    byId("empty").style.display = list.length ? "none" : "block";
+  }
+  function renderChips() {
+    var c = byId("chips");
+    CATS.forEach(function (x) {
+      var n = x[0] === "all" ? P.length : P.filter(function (p) { return p.cats.indexOf(x[0]) >= 0; }).length;
+      var b = el("button", "chip", x[1]); b.type = "button"; b.setAttribute("aria-pressed", x[0] === state.cat);
+      b.style.setProperty("--c", CATCOL[x[0]]);
+      b.appendChild(el("span", "n", String(n)));
+      b.addEventListener("click", function () {
+        state.cat = x[0];
+        Array.prototype.forEach.call(c.children, function (k) { k.setAttribute("aria-pressed", k === b); });
+        renderAll();
+      });
+      c.appendChild(b);
+    });
+    byId("search").addEventListener("input", function (e) { state.q = e.target.value.trim(); renderAll(); });
+  }
 
-    <!-- 5. PUFFETY -->
-    <div class="project-card award">
-      <div class="card-header">
-        <span class="card-type award-type">Robotics · Design</span>
-        <span class="card-date">Jan – May 2025</span>
-      </div>
-      <div>
-        <div class="project-title">PUFFETY — Pool Safety Fish Robot</div>
-        <div class="project-org">SUTD Design Thinking & Innovation</div>
-        <div class="award-badge">🏆 DIVE Baby Shark Fund — S$6,000</div>
-      </div>
-      <ul class="project-highlights">
-        <li>Built a working robotics prototype for swimmer-controlled pool safety management</li>
-        <li>Engineered the CO₂ canister + solenoid puffing mechanism as a core mechanical system</li>
-        <li>Conducted user interviews to validate and refine the interaction design</li>
-      </ul>
-      <div class="card-tags">
-        <span class="card-tag">Robotics</span>
-        <span class="card-tag">Prototyping</span>
-        <span class="card-tag">Fusion 360</span>
-        <span class="card-tag">User Research</span>
-      </div>
-    </div>
+  function block(title, node, id) { var b = el("div", "block"); if (id) b.id = id; b.appendChild(el("h3", "", title)); b.appendChild(node); return b; }
+  function list(items, ordered) {
+    var u = el(ordered ? "ol" : "ul");
+    items.forEach(function (t) {
+      var li = el("li");
+      if (Array.isArray(t)) { li.appendChild(el("b", "", t[0])); li.appendChild(document.createTextNode(" " + t[1])); }
+      else li.textContent = t;
+      u.appendChild(li);
+    });
+    return u;
+  }
+  function fact(label, value, wide) {
+    var f = el("div", "fact" + (wide ? " wide" : "")); f.appendChild(el("small", "", label));
+    if (typeof value === "string") f.appendChild(el("span", "", value)); else f.appendChild(value);
+    return f;
+  }
+  function mediaNode(item) {
+    var f = el("figure"), m;
+    if (item.type === "video") { m = el("video"); m.src = item.src; m.controls = true; m.preload = "metadata"; m.playsInline = true; if (item.poster) m.poster = item.poster; }
+    else if (item.type === "embed") { m = el("iframe"); m.src = item.src; m.allowFullscreen = true; m.loading = "lazy"; m.title = item.caption || "Demo video"; }
+    else { m = el("img"); m.src = item.src; m.alt = item.caption || ""; m.loading = "lazy"; }
+    f.appendChild(m);
+    if (item.caption) f.appendChild(el("figcaption", "", item.caption));
+    return f;
+  }
 
-    <!-- 6. Patch Mi Up -->
-    <div class="project-card award">
-      <div class="card-header">
-        <span class="card-type award-type">Entrepreneurship</span>
-        <span class="card-date">Sep 2025</span>
-      </div>
-      <div>
-        <div class="project-title">Patch Mì Up — Sustainable Fashion Startup</div>
-        <div class="project-org">VinUniversity Business Competition, Hanoi</div>
-        <div class="award-badge">🏆 Champion — SUTD I&E Programme 2025</div>
-      </div>
-      <ul class="project-highlights">
-        <li>Conceived a youth-focused startup tackling environmental degradation through upcycled fashion</li>
-        <li>Pitched to investors at VinUniversity 2025 — awarded Champion out of 9 competing groups</li>
-      </ul>
-      <div class="card-tags">
-        <span class="card-tag">Entrepreneurship</span>
-        <span class="card-tag">Sustainability</span>
-        <span class="card-tag">Pitch Deck</span>
-        <span class="card-tag">Innovation</span>
-      </div>
-    </div>
+  function renderDetail(p) {
+    var s = byId("sheet"); s.innerHTML = "";
+    s.style.setProperty("--c", CATCOL[p.cats[0]]);
+    var bar = el("div", "sheet-bar");
+    var back = el("button", "", "← All projects"); back.type = "button"; back.addEventListener("click", closeDetail);
+    var crumb = el("div", "crumb", p.title); crumb.id = "crumb";
+    var cp = el("button", "", "Copy link"); cp.type = "button";
+    cp.addEventListener("click", function () {
+      var u = location.href;
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { cp.textContent = "Copied"; setTimeout(function () { cp.textContent = "Copy link"; }, 1400); }, function () {});
+    });
+    bar.appendChild(back); bar.appendChild(crumb); bar.appendChild(cp); s.appendChild(bar);
 
-  </div>
-</section>
+    var head = el("div", "d-head");
+    head.appendChild(el("div", "d-cat", p.cats.map(function (c) { return CATNAME[c]; }).join(" · ")));
+    var h = el("h2", "", p.title); h.id = "dTitle"; head.appendChild(h);
+    head.appendChild(el("div", "d-org", p.org));
+    s.appendChild(head);
 
-<!-- SKILLS -->
-<div class="skills-section" id="skills">
-  <div class="skills-inner">
-    <div class="section-header">
-      <span class="section-label">Stack</span>
-      <h2 class="section-title">Skills</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-label">Languages</div>
-        <div class="skill-pills">
-          <span class="skill-pill">Python</span>
-          <span class="skill-pill">R</span>
-          <span class="skill-pill">SQL</span>
-          <span class="skill-pill">Julia</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-label">Analytics</div>
-        <div class="skill-pills">
-          <span class="skill-pill">scikit-learn</span>
-          <span class="skill-pill">Regression</span>
-          <span class="skill-pill">RAG</span>
-          <span class="skill-pill">NLP</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-label">Tools & Frameworks</div>
-        <div class="skill-pills">
-          <span class="skill-pill">Streamlit</span>
-          <span class="skill-pill">Excel</span>
-          <span class="skill-pill">Fusion 360</span>
-          <span class="skill-pill">Git</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-label">Design & Media</div>
-        <div class="skill-pills">
-          <span class="skill-pill">Photoshop</span>
-          <span class="skill-pill">Premiere Pro</span>
-          <span class="skill-pill">Canva</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-label">Soft Skills</div>
-        <div class="skill-pills">
-          <span class="skill-pill">Project Mgmt</span>
-          <span class="skill-pill">Collaboration</span>
-          <span class="skill-pill">Adaptability</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-label">Languages</div>
-        <div class="skill-pills">
-          <span class="skill-pill">English</span>
-          <span class="skill-pill">Indonesian</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+    var lay = el("div", "d-layout"), main = el("div"), aside = el("aside", "aside");
+    if (p.award) { var aw = el("div", "award", "🏆 " + p.award); aw.style.marginBottom = "14px"; main.appendChild(aw); }
+    main.appendChild(el("p", "d-sum", p.summary));
+    if (p.metrics && p.metrics.length) {
+      var dm = el("div", "d-mets");
+      p.metrics.forEach(function (x) { var d = el("div", "d-met"); d.appendChild(el("b", "", x[0])); d.appendChild(el("span", "", x[1])); dm.appendChild(d); });
+      main.appendChild(dm);
+    }
+    var sections = [];
+    if (p.media && p.media.length) {
+      var g = el("div", "gallery"); p.media.forEach(function (m) { g.appendChild(mediaNode(m)); });
+      main.appendChild(block("Demo and visuals", g, "d-media")); sections.push(["d-media", "Demo and visuals"]);
+    } else if (/[?&]slots/.test(location.search) && p.slot) {
+      var sl = el("div", "slot"); sl.appendChild(el("b", "", "Add media here")); sl.appendChild(document.createTextNode(p.slot));
+      main.appendChild(block("Demo and visuals", sl, "d-media")); sections.push(["d-media", "Demo and visuals"]);
+    }
+    main.appendChild(block("The problem", el("p", "", p.problem), "d-problem")); sections.push(["d-problem", "The problem"]);
+    main.appendChild(block("Approach", list(p.approach, true), "d-approach")); sections.push(["d-approach", "Approach"]);
+    main.appendChild(block("Results", list(p.results, false), "d-results")); sections.push(["d-results", "Results"]);
+    if (p.limits) { main.appendChild(block("Limitations", el("div", "callout", p.limits), "d-limits")); sections.push(["d-limits", "Limitations"]); }
 
-<!-- CONTACT -->
-<div class="contact-section" id="contact">
-  <div class="contact-inner">
-    <div class="contact-mono">get in touch</div>
-    <h2>Let's <span>work</span> together</h2>
-    <p class="contact-sub">Feel free to reach out for collaborations or opportunities</p>
-    <div class="contact-links">
-      <a href="mailto:hillaryfransiskus88@gmail.com" class="contact-link main">✉ hillaryfransiskus88@gmail.com</a>
-      <a href="https://linkedin.com/in/hillaryfransiskus" class="contact-link alt" target="_blank">LinkedIn ↗</a>
-      <a href="tel:+6582839900" class="contact-link alt">+65 8283 9900</a>
-    </div>
-  </div>
-</div>
+    var facts = el("div", "facts");
+    facts.appendChild(el("div", "fh", "Quick facts"));
+    facts.appendChild(fact("Period", p.date));
+    facts.appendChild(fact("Location", p.place));
+    facts.appendChild(fact("Course / programme", p.org, true));
+    var tg = el("div", "tags"); p.tags.forEach(function (t) { tg.appendChild(el("span", "tag", t)); });
+    facts.appendChild(fact("Tools and methods", tg, true));
+    aside.appendChild(facts);
+    var toc = el("nav", "toc"); toc.setAttribute("aria-label", "On this page");
+    sections.forEach(function (x) {
+      var a = el("a", "", x[1]); a.href = "#" + x[0];
+      a.addEventListener("click", function (e) { e.preventDefault(); var t = byId(x[0]); if (t) ov.scrollTo({ top: t.offsetTop - 70, behavior: "smooth" }); });
+      toc.appendChild(a);
+    });
+    aside.appendChild(toc);
+    lay.appendChild(main); lay.appendChild(aside); s.appendChild(lay);
 
-<footer>HILLARY FRANSISKUS &nbsp;·&nbsp; SUTD 2028 &nbsp;·&nbsp; BUILT WITH HTML + CSS</footer>
+    var idx = P.indexOf(p), pager = el("div", "pager");
+    function pb(q, label, cls) {
+      var b = el("button", cls); b.type = "button"; b.appendChild(el("small", "", label)); b.appendChild(el("span", "", q.title));
+      b.addEventListener("click", function () { go(q.id); }); return b;
+    }
+    if (idx > 0) pager.appendChild(pb(P[idx - 1], "← Newer", "prev"));
+    if (idx < P.length - 1) pager.appendChild(pb(P[idx + 1], "Older →", "next"));
+    s.appendChild(pager);
+    document.title = p.title + " | Hillary Fransiskus";
+  }
 
+  var ov = byId("overlay");
+  ov.addEventListener("scroll", function () { var c = byId("crumb"); if (c) c.classList.toggle("show", ov.scrollTop > 160); });
+  function openDetail(p) {
+    if (!ov.classList.contains("open")) lastFocus = document.activeElement;
+    renderDetail(p);
+    ov.classList.add("open"); ov.setAttribute("aria-hidden", "false"); document.body.classList.add("locked");
+    ov.scrollTop = 0;
+    var first = ov.querySelector(".sheet-bar button"); if (first) first.focus({ preventScroll: true });
+  }
+  function hide() {
+    ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); document.body.classList.remove("locked");
+    document.title = "Hillary Fransiskus | Data Analytics and Operations Research Portfolio";
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeDetail() {
+    currentId = null; hide();
+    if (location.hash.indexOf("#/p/") === 0) { try { location.hash = "#projects"; } catch (e) {} }
+  }
+  function go(id) { try { location.hash = "#/p/" + id; } catch (e) {} route(id); }
+  function route(forceId) {
+    var id = typeof forceId === "string" ? forceId : null;
+    if (!id) { var m = location.hash.match(/^#\/p\/([\w-]+)/); if (m) id = m[1]; }
+    if (id) {
+      var p = P.filter(function (x) { return x.id === id; })[0];
+      if (p) { if (currentId === p.id && ov.classList.contains("open")) return; currentId = p.id; openDetail(p); return; }
+    }
+    currentId = null;
+    if (ov.classList.contains("open")) hide();
+  }
+  window.addEventListener("hashchange", function () { route(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeDetail(); });
+  ov.addEventListener("click", function (e) { if (e.target === ov) closeDetail(); });
+  ov.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = ov.querySelectorAll("button, a[href], video, iframe"); if (!f.length) return;
+    var a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); go(a.getAttribute("data-go")); });
+  });
+
+  /* active nav link and back-to-top */
+  var links = document.querySelectorAll(".links a"), toTop = byId("toTop");
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  function onScroll() {
+    toTop.classList.toggle("show", window.scrollY > 700);
+    var cur = null;
+    ["about", "featured", "projects", "skills", "contact"].forEach(function (id) {
+      var s = byId(id); if (s && s.getBoundingClientRect().top < 140) cur = id;
+    });
+    if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4) cur = "contact";
+    Array.prototype.forEach.call(links, function (a) { a.classList.toggle("active", a.getAttribute("data-sec") === cur); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  byId("statProjects").textContent = P.length;
+  renderFeatured(); renderChips(); renderAll(); route(); onScroll();
+
+  requestAnimationFrame(function () {
+    setTimeout(function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".bar .fill"), function (f) { f.style.width = f.getAttribute("data-w") + "%"; });
+    }, 250);
+  });
+})();
+</script>
 </body>
 </html>
